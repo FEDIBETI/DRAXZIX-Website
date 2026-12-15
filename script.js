@@ -17,6 +17,66 @@ if (menuButton && navigation) {
   });
 }
 
+// Resolve the newest published DRAXZIX Player release at runtime.
+// Old versions remain in the player repository; the website only exposes latest.
+async function configureLatestRelease() {
+  const downloadLinks = document.querySelectorAll("[data-latest-download]");
+  const releaseLinks = document.querySelectorAll("[data-latest-release]");
+  const latestPage = "https://github.com/FEDIBETI/DRAXZIX-Player/releases/latest";
+
+  try {
+    const response = await fetch(
+      "https://api.github.com/repos/FEDIBETI/DRAXZIX-Player/releases/latest",
+      { headers: { Accept: "application/vnd.github+json" } }
+    );
+    if (!response.ok) throw new Error("Latest release lookup failed");
+
+    const release = await response.json();
+    const apk = (release.assets || []).find((asset) =>
+      asset.name.toLowerCase().endsWith(".apk") &&
+      !/unsigned|release-candidate/i.test(asset.name)
+    );
+    const version = (release.tag_name || release.name || "Latest").replace(/^v/i, "");
+
+    document.querySelectorAll("#latest-version-label").forEach((el) => {
+      el.textContent = `V${version} NOW LIVE`;
+    });
+    document.querySelectorAll("#latest-version-meta").forEach((el) => {
+      el.textContent = `V${version} / LATEST STABLE`;
+    });
+    document.querySelectorAll("#latest-release-version").forEach((el) => {
+      el.textContent = version;
+    });
+    releaseLinks.forEach((link) => {
+      link.href = release.html_url || latestPage;
+    });
+
+    if (apk) {
+      downloadLinks.forEach((link) => {
+        link.href = apk.browser_download_url;
+        link.textContent = `Download V${version} APK ↗`;
+        link.setAttribute("aria-label", `Download DRAXZIX Player V${version} APK`);
+      });
+    } else {
+      downloadLinks.forEach((link) => {
+        link.href = release.html_url || latestPage;
+        link.textContent = "View latest release ↗";
+      });
+    }
+  } catch (error) {
+    // Keep a safe GitHub Releases fallback if the API is temporarily unavailable.
+    downloadLinks.forEach((link) => {
+      link.href = latestPage;
+      link.textContent = "View latest release ↗";
+    });
+    releaseLinks.forEach((link) => { link.href = latestPage; });
+    const label = document.querySelector("#latest-version-label");
+    if (label) label.textContent = "LATEST RELEASE ON GITHUB";
+  }
+}
+
+configureLatestRelease();
+
 const year = document.querySelector("#year");
 if (year) year.textContent = String(new Date().getFullYear());
 
