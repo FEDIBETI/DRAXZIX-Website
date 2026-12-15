@@ -17,6 +17,12 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
    https://fedibeti.github.io/DRAXZIX-Website/
 
+## Current player release
+
+The website highlights **DRAXZIX Player V1.2.0 — Eclipse Edition**. The direct APK download and release notes are linked from the homepage.
+
+V1.2.0 adds personal library features, series organization, player refinements, an improved metadata-only Community Plugin Hub, and Public Domain Cinema. TMDB metadata integration is planned for V1.3.0.
+
 ## Website sections
 
 - Home and product introduction
@@ -24,7 +30,7 @@ Open `index.html` in a browser, or serve this folder with any static file server
 - Internet Archive Discover overview
 - Community plugin information and policy
 - Development roadmap
-- Release highlights and download links
+- V1.2.0 release highlights and direct APK download links
 
 ## Project links
 
