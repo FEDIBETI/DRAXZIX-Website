@@ -47,6 +47,13 @@ async function configureLatestRelease() {
     document.querySelectorAll("#latest-release-version").forEach((el) => {
       el.textContent = version;
     });
+    const releaseName = document.querySelector("#latest-release-name");
+    if (releaseName) releaseName.textContent = release.name || `DRAXZIX Player V${version}`;
+    const releaseSummary = document.querySelector("#latest-release-summary");
+    if (releaseSummary) {
+      const published = release.published_at ? new Date(release.published_at).toLocaleDateString() : "Recently published";
+      releaseSummary.textContent = `Published ${published}. Download the latest APK or open the release notes for full details.`;
+    }
     releaseLinks.forEach((link) => {
       link.href = release.html_url || latestPage;
     });
