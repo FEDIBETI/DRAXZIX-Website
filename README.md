@@ -2,7 +2,7 @@
 
 The official website for **DRAXZIX Player — Eclipse Edition**.
 
-A responsive, static landing page built with HTML, CSS, and vanilla JavaScript. It uses no package manager, build step, or paid hosting service.
+A responsive static landing page built with HTML, CSS, and vanilla JavaScript. It uses no package manager, build step, or paid hosting service.
 
 ## Preview locally
 
@@ -12,25 +12,30 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
 1. Open **Settings → Pages** in this repository.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Merge the website into `main`. The workflow in `.github/workflows/pages.yml` will deploy it automatically.
-4. When the deployment finishes, the site will be available at:
+3. Merge website changes into `main`. The workflow in `.github/workflows/pages.yml` deploys automatically.
+4. The site is available at:
 
    https://fedibeti.github.io/DRAXZIX-Website/
 
-## Current player release
+## Latest-version downloads
 
-The website dynamically checks the latest published DRAXZIX Player GitHub Release and links directly to its installable APK asset. Only the newest release is promoted on the website; older releases remain available in the DRAXZIX Player repository.
+The homepage queries the public GitHub Releases API for the latest DRAXZIX Player release and selects its installable APK asset. If the lookup is unavailable or no APK is attached, it falls back to the latest release page.
 
-V1.2.0 adds personal library features, series organization, player refinements, an improved metadata-only Community Plugin Hub, and Public Domain Cinema. TMDB metadata integration is planned for V1.3.0.
+Only the newest release is promoted on the website. Older versions and their assets remain available in the **DRAXZIX-Player** repository; this website does not delete or alter them.
 
-## Latest-version downloads\n\nThe homepage queries the public GitHub Releases API for the latest DRAXZIX Player release and selects its installable APK asset. If the lookup is unavailable or no APK is attached, it falls back to the latest release page. This keeps the website focused on the newest version without deleting or hiding older releases from the player repository.\n\nThe site also lists the project owner and contact address: **FEDIBETI** · nee65578@gmail.com.\n\n## Website sections
+The website also lists the project owner and contact address:
+
+- **Owner / Created by:** FEDIBETI
+- **Email:** nee65578@gmail.com
+
+## Website sections
 
 - Home and product introduction
-- Player features
+- Player features and screenshots
 - Internet Archive Discover overview
 - Community plugin information and policy
 - Development roadmap
-- Latest-release highlights and dynamically resolved direct APK download
+- Latest release details and direct APK download
 
 ## Project links
 
@@ -40,7 +45,7 @@ V1.2.0 adds personal library features, series organization, player refinements, 
 
 ## Notes
 
-- The site is informational; downloads are served by GitHub Releases.
+- The site is informational; APK files are served by GitHub Releases.
 - Roadmap entries are plans, not guarantees.
 - Internet Archive availability and playback depend on the individual source item and its access conditions.
 - DRAXZIX is an independent project and is not affiliated with or endorsed by Internet Archive or TMDB.
