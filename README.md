@@ -19,18 +19,18 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
 ## Current player release
 
-The website highlights **DRAXZIX Player V1.2.0 — Eclipse Edition**. The direct APK download and release notes are linked from the homepage.
+The website dynamically checks the latest published DRAXZIX Player GitHub Release and links directly to its installable APK asset. Only the newest release is promoted on the website; older releases remain available in the DRAXZIX Player repository.
 
 V1.2.0 adds personal library features, series organization, player refinements, an improved metadata-only Community Plugin Hub, and Public Domain Cinema. TMDB metadata integration is planned for V1.3.0.
 
-## Website sections
+## Latest-version downloads\n\nThe homepage queries the public GitHub Releases API for the latest DRAXZIX Player release and selects its installable APK asset. If the lookup is unavailable or no APK is attached, it falls back to the latest release page. This keeps the website focused on the newest version without deleting or hiding older releases from the player repository.\n\nThe site also lists the project owner and contact address: **FEDIBETI** · nee65578@gmail.com.\n\n## Website sections
 
 - Home and product introduction
 - Player features
 - Internet Archive Discover overview
 - Community plugin information and policy
 - Development roadmap
-- V1.2.0 release highlights and direct APK download links
+- Latest-release highlights and dynamically resolved direct APK download
 
 ## Project links
 
